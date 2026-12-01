@@ -10,7 +10,7 @@ project:
   administrators:
     - name: Adam Reeve
       affiliation: G-Research
-      email: adam.reeve@insightsoftmax.com
+      email: adam.reeve@gr-oss.io
       social: https://github.com/adamreeve
       primary: true
   repositories:
@@ -32,7 +32,7 @@ repository:
   core-team:
     - name:        Adam Reeve
       affiliation: G-Research
-      email:       adam.reeve@insightsoftmax.com
+      email:       adam.reeve@gr-oss.io
       social:      https://github.com/adamreeve
       primary:     true
   license:
