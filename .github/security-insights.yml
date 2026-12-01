@@ -1,0 +1,45 @@
+header:
+  schema-version: 2.2.0
+  last-updated: '2026-12-01'
+  last-reviewed: '2026-12-01'
+  url: https://github.com/G-Research/ParquetSharp/tree/master/.github/security-insights.yml
+
+project:
+  name: ParquetSharp
+  homepage: https://github.com/G-Research/ParquetSharp
+  administrators:
+    - name: Adam Reeve
+      affiliation: G-Research
+      email: adam.reeve@insightsoftmax.com
+      social: https://github.com/adamreeve
+      primary: true
+  repositories:
+    - name: ParquetSharp
+      url: https://github.com/G-Research/ParquetSharp
+      comment: |
+        ParquetSharp is the core repo for the ParquetSharp project.
+  vulnerability-reporting:
+    reports-accepted: true
+    bug-bounty-available: false
+    policy: https://github.com/G-Research/ParquetSharp/blob/master/SECURITY.md
+
+repository:
+  url: https://github.com/G-Research/ParquetSharp
+  status: active
+  bug-fixes-only: false
+  accepts-change-request: true
+  accepts-automated-change-request: false
+  core-team:
+    - name:        Adam Reeve
+      affiliation: G-Research
+      email:       adam.reeve@insightsoftmax.com
+      social:      https://github.com/adamreeve
+      primary:     true
+  license:
+    url: https://github.com/G-Research/ParquetSharp/blob/master/LICENSE.txt
+    expression: Apache-2.0
+  security:
+    assessments:
+      self:
+        comment: |
+          Self assessment has not yet been completed.
