@@ -1078,3 +1078,43 @@ ParquetSharp.Column.Column(System.Type! logicalSystemType, string! name, Parquet
 ParquetSharp.Column<TLogicalType>.Column(string! name, ParquetSharp.LogicalType? logicalTypeOverride) -> void
 ParquetSharp.Column<TLogicalType>.Column(string! name, ParquetSharp.LogicalType? logicalTypeOverride = null, int fieldId = -1) -> void
 readonly ParquetSharp.Column.FieldId -> int
+ParquetSharp.Arrow.ArrowWriterProperties.TimeAdjustedToUtc.get -> bool
+ParquetSharp.Arrow.ArrowWriterPropertiesBuilder.SetTimeAdjustedToUtc(bool adjustedToUtc) -> ParquetSharp.Arrow.ArrowWriterPropertiesBuilder!
+ParquetSharp.Arrow.ArrowReaderProperties.SmallestDecimalEnabled.get -> bool
+ParquetSharp.Arrow.ArrowReaderProperties.SmallestDecimalEnabled.set -> void
+ParquetSharp.FileMetaData.MetadataSize.get -> long
+ParquetSharp.MemoryPool.ReleaseUnused() -> void
+ParquetSharp.MemoryPool.NumAllocations.get -> long
+ParquetSharp.MemoryPool.TotalBytesAllocated.get -> long
+ParquetSharp.ProxyMemoryPool
+ParquetSharp.ProxyMemoryPool.Dispose() -> void
+ParquetSharp.ProxyMemoryPool.ProxyMemoryPool(ParquetSharp.MemoryPool! wrappedPool) -> void
+ParquetSharp.BufferedWriterStats
+ParquetSharp.BufferedWriterStats.BufferedWriterStats() -> void
+ParquetSharp.BufferedWriterStats.DefLevelBytes.get -> long
+ParquetSharp.BufferedWriterStats.DictBytes.get -> long
+ParquetSharp.BufferedWriterStats.RepLevelBytes.get -> long
+ParquetSharp.BufferedWriterStats.ValueBytes.get -> long
+ParquetSharp.RowGroupWriter.EstimatedBufferedStats.get -> ParquetSharp.BufferedWriterStats
+ParquetSharp.RowGroupWriter.TotalCompressedBytesWritten.get -> long
+override ParquetSharp.BufferedWriterStats.ToString() -> string!
+ParquetSharp.BufferedWriterStats.Equals(ParquetSharp.BufferedWriterStats other) -> bool
+override ParquetSharp.BufferedWriterStats.Equals(object? obj) -> bool
+override ParquetSharp.BufferedWriterStats.GetHashCode() -> int
+static ParquetSharp.BufferedWriterStats.operator !=(ParquetSharp.BufferedWriterStats left, ParquetSharp.BufferedWriterStats right) -> bool
+static ParquetSharp.BufferedWriterStats.operator ==(ParquetSharp.BufferedWriterStats left, ParquetSharp.BufferedWriterStats right) -> bool
+ParquetSharp.ColumnWriter.EstimatedBufferedStats.get -> ParquetSharp.BufferedWriterStats
+ParquetSharp.ColumnWriter.TotalBytesWritten.get -> long
+ParquetSharp.ColumnWriter.TotalCompressedBytes.get -> long
+ParquetSharp.ColumnWriter.TotalCompressedBytesWritten.get -> long
+ParquetSharp.WriterProperties.MaxRowsPerPage.get -> long
+ParquetSharp.WriterPropertiesBuilder.MaxRowsPerPage(long maxRowsPerPage) -> ParquetSharp.WriterPropertiesBuilder!
+static ParquetSharp.DefaultWriterProperties.MaxRowsPerPage.get -> long?
+static ParquetSharp.DefaultWriterProperties.MaxRowsPerPage.set -> void
+ParquetSharp.ColumnChunkMetaData.SizeStatistics.get -> ParquetSharp.SizeStatistics?
+ParquetSharp.SizeStatistics
+ParquetSharp.SizeStatistics.SizeStatistics() -> void
+ParquetSharp.SizeStatistics.DefinitionLevelHistogram.get -> System.Collections.Generic.IReadOnlyList<long>!
+ParquetSharp.SizeStatistics.RepetitionLevelHistogram.get -> System.Collections.Generic.IReadOnlyList<long>!
+ParquetSharp.SizeStatistics.UnencodedByteArrayDataBytes.get -> long?
+override ParquetSharp.SizeStatistics.ToString() -> string!
