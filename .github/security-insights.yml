@@ -1,7 +1,7 @@
 header:
   schema-version: 2.2.0
-  last-updated: '2026-12-01'
-  last-reviewed: '2026-12-01'
+  last-updated: '2026-12-03'
+  last-reviewed: '2026-12-03'
   url: https://github.com/G-Research/ParquetSharp/tree/master/.github/security-insights.yml
 
 project:
