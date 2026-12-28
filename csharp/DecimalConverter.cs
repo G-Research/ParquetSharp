@@ -109,15 +109,17 @@ namespace ParquetSharp
                     unscaled = (unscaled - remainder) / 256;
                 }
 
-                if (unscaled != 0)
+                if (negative && typeLength > 0)
+                {
+                    TwosComplement(tmp, typeLength);
+                }
+
+                // Even if the magnitude fits, the encoded sign must match the original sign.
+                var encodedNegative = typeLength > 0 && (tmp[typeLength - 1] & 0x80) != 0;
+                if (unscaled != 0 || encodedNegative != negative)
                 {
                     throw new OverflowException(
                         $"value {value:E} is too large to be represented by {byteArray.Length} bytes with decimal scale {Math.Log10((double) multiplier)}");
-                }
-
-                if (negative)
-                {
-                    TwosComplement(tmp, byteArray.Length);
                 }
 
                 // Reverse bytes to get big-Endian representation, writing into output

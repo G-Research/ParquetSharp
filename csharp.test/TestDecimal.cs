@@ -355,8 +355,10 @@ namespace ParquetSharp.Test
             Assert.Throws<ParquetException>(() => new ParquetFileWriter(outStream, columns));
         }
 
-        [Test]
-        public static void WriteValueTooLargeForPrecision()
+        [TestCase(10_000_000_000L)]
+        [TestCase(int.MaxValue + 1L)]
+        [TestCase(int.MinValue - 1L)]
+        public static void WriteValueTooLargeForPrecision(long unscaledValue)
         {
             using var decimalType = LogicalType.Decimal(precision: 9, scale: 3);
             var columns = new Column[]
@@ -366,7 +368,7 @@ namespace ParquetSharp.Test
 
             var decimalValues = new[]
             {
-                new decimal(10_000_000_000) / 1000,
+                new decimal(unscaledValue) / 1000,
             };
 
             using var buffer = new ResizableBuffer();
