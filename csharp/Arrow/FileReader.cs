@@ -123,7 +123,8 @@ namespace ParquetSharp.Arrow
         /// <summary>
         /// Get a record batch reader for the file data
         /// </summary>
-        /// <param name="rowGroups">The indices of row groups to read data from</param>
+        /// <param name="rowGroups">The indices of row groups to read data from, or null to read all row groups.
+        /// No rows are read if this is empty.</param>
         /// <param name="columns">The indices of columns to read, based on the schema</param>
         /// <returns>An Arrow array stream reader</returns>
         public unsafe IArrowArrayStream GetRecordBatchReader(
@@ -131,7 +132,9 @@ namespace ParquetSharp.Arrow
             int[]? columns = null)
         {
             var cStream = new CArrowArrayStream();
-            fixed (int* rowGroupsPtr = rowGroups)
+            // Pinning an empty array gives a null pointer, which the native method treats as all row groups.
+            // Pin a non-empty array instead, the length passed is still zero.
+            fixed (int* rowGroupsPtr = rowGroups is { Length: 0 } ? new int[1] : rowGroups)
             {
                 fixed (int* columnsPtr = columns)
                 {

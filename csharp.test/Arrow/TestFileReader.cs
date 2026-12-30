@@ -218,6 +218,24 @@ namespace ParquetSharp.Test.Arrow
         }
 
         [Test]
+        public async Task TestReadEmptyRowGroups()
+        {
+            using var buffer = new ResizableBuffer();
+            WriteTestFile(buffer);
+
+            using var inStream = new BufferReader(buffer);
+            using var fileReader = new FileReader(inStream);
+
+            using var batchReader = fileReader.GetRecordBatchReader(
+                rowGroups: System.Array.Empty<int>());
+
+            Assert.That(batchReader.Schema.FieldsList.Count, Is.EqualTo(3));
+
+            using var batch = await batchReader.ReadNextRecordBatchAsync();
+            Assert.That(batch, Is.Null);
+        }
+
+        [Test]
         public async Task TestReadSelectedColumns()
         {
             using var buffer = new ResizableBuffer();
